@@ -34,6 +34,10 @@ W CloudCompare przygotowałem chmurę **66,5 mln punktów** ze skanów z sześci
 
 W ArcGIS Pro porównałem Random Forest, SVM i sieć U-Net na zobrazowaniu hiperspektralnym okolic Lipska. Najwyższą dokładność ogólną miał Random Forest (**55,4%** na 157 punktach kontrolnych). Każda metoda najczęściej myliła trawę z odsłoniętą glebą.
 
+### [Luka płacowa w powiatach](https://adrian21155.github.io/Portfolio-GIS/projekty/luka-placowa/)
+
+Baza PostgreSQL/PostGIS z danymi GUS o zarobkach kobiet i mężczyzn w dziewięciu powiatach. Średnia luka płacowa wyniosła **od 0,7% do 16,1%**. Osobny test pokazuje, jak indeks GiST skraca zapytanie przestrzenne z 68 s do 0,6 s.
+
 ## Pozostałe projekty
 
 - **MiniAPI — dostępność przystanków w gminie Kobierzyce** (projekt zespołowy). Po dodaniu 10 lokalizacji udział budynków mieszkalnych w promieniu 500 m od przystanku wzrósłby z 93,1% do 99,0%. Odległość w linii prostej. [Mapa dostępności](assets/img/kobierzyce-przystanki-2600.webp)
