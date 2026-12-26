@@ -36,7 +36,7 @@ W ArcGIS Pro porównałem Random Forest, SVM i sieć U-Net na zobrazowaniu hiper
 
 ### [Luka płacowa w powiatach](https://adrian21155.github.io/Portfolio-GIS/projekty/luka-placowa/)
 
-Baza PostgreSQL/PostGIS z danymi GUS o zarobkach kobiet i mężczyzn w dziewięciu powiatach. Średnia luka płacowa wyniosła **od 0,7% do 16,1%**. Osobny test pokazuje, jak indeks GiST skraca zapytanie przestrzenne z 68 s do 0,6 s.
+Baza PostgreSQL/PostGIS z danymi GUS o zarobkach kobiet i mężczyzn w dziewięciu powiatach. Średnia luka płacowa wyniosła **od 0,7% do 16,1%**.
 
 ## Pozostałe projekty
 

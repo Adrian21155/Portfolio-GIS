@@ -53,7 +53,7 @@
   <p>Największa luka była w powiecie oświęcimskim, a najmniejsza w siedleckim. W Krakowie, Wrocławiu i Warszawie wynosiła od 14,2% do 15,8%.</p>
 </div>
 <div class="tresc">
-<nav class="spis" aria-label="Na tej stronie"><ul><li><a href="#problem">Problem</a></li><li><a href="#dane">Dane</a></li><li><a href="#metoda">Metoda</a></li><li><a href="#wynik">Wynik</a></li><li><a href="#indeksy">Indeksy</a></li><li><a href="#ograniczenia">Ograniczenia</a></li></ul></nav>
+<nav class="spis" aria-label="Na tej stronie"><ul><li><a href="#problem">Problem</a></li><li><a href="#dane">Dane</a></li><li><a href="#metoda">Metoda</a></li><li><a href="#wynik">Wynik</a></li><li><a href="#ograniczenia">Ograniczenia</a></li></ul></nav>
 <div class="sekcje">
 <section id="problem">
 <h2>Problem</h2>
@@ -99,19 +99,6 @@
   <figcaption>Przeciętne wynagrodzenie brutto w kolejnych miesiącach. Szare pole to różnica między zarobkami mężczyzn i kobiet. Dane: GUS.</figcaption>
 </figure>
 <p>Zarobki obu grup zmieniały się podobnie. Współczynnik korelacji wynosił od 0,74 w powiecie siedleckim do 0,98 w Warszawie.</p>
-</section>
-<section id="indeksy">
-<h2>Indeksy przestrzenne</h2>
-<p>Osobno sprawdziłem, jak indeks GiST wpływa na czas zapytania przestrzennego. Zapytanie szukało przecięć 65 421 budynków Wrocławia z siatką 7627 pól i za każdym razem zwróciło 77 831 par.</p>
-<div class="tabela stos"><table role="table">
-<caption>Czas zapytania ST_Intersects</caption>
-<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Wariant</th><th role="columnheader" scope="col" class="lb">Czas</th></tr></thead>
-<tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">Indeks na obu warstwach</th><td role="cell" class="lb" data-l="Czas">0,6 s</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Indeks tylko na budynkach</th><td role="cell" class="lb" data-l="Czas">0,9 s</td></tr>
-<tr role="row"><th role="rowheader" scope="row">Bez indeksów</th><td role="cell" class="lb" data-l="Czas">68 s</td></tr>
-</tbody></table></div>
-<p>Z indeksami to samo zapytanie wykonało się około 110 razy szybciej. Pomiar w PostgreSQL 16 i PostGIS 3.4. Dla wariantów z indeksem podałem medianę z pięciu prób, a wariant bez indeksów zmierzyłem raz.</p>
 </section>
 <section id="ograniczenia">
 <h2>Ograniczenia</h2>
