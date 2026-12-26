@@ -30,6 +30,10 @@ W CloudCompare przygotowałem chmurę **66,5 mln punktów** ze skanów z sześci
 
 [Skrót PDF](assets/docs/chmury-punktow.pdf) · [Sprawozdanie](assets/docs/chmury-punktow-sprawozdanie.pdf)
 
+### [Pokrycie terenu z danych satelitarnych EnMAP](https://adrian21155.github.io/Portfolio-GIS/projekty/klasyfikacja-enmap/)
+
+W ArcGIS Pro porównałem Random Forest, SVM i sieć U-Net na zobrazowaniu hiperspektralnym okolic Lipska. Najwyższą dokładność ogólną miał Random Forest (**55,4%** na 157 punktach kontrolnych). Każda metoda najczęściej myliła trawę z odsłoniętą glebą.
+
 ## Pozostałe projekty
 
 - **MiniAPI — dostępność przystanków w gminie Kobierzyce** (projekt zespołowy). Po dodaniu 10 lokalizacji udział budynków mieszkalnych w promieniu 500 m od przystanku wzrósłby z 93,1% do 99,0%. Odległość w linii prostej. [Mapa dostępności](assets/img/kobierzyce-przystanki-2600.webp)
