@@ -20,6 +20,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/strona.js"></script>
 </head>
 <body>
 <a class="pomin" href="#tresc">Przejdź do treści</a>
@@ -37,7 +38,7 @@
 <div class="wstep">
   <div>
     <h1>GIS Data Analyst</h1>
-    <p>Analizuję dane o terenie, zabudowie i transporcie. W QGIS i ArcGIS Pro przygotowuję mapy, porównuję warianty i sprawdzam, jak dobór wskaźników wpływa na wyniki.</p>
+    <p>Analizuję dane przestrzenne dotyczące terenu, zabudowy, transportu i środowiska. W QGIS i ArcGIS Pro porównuję warianty, a z chmur punktów LiDAR tworzę modele terenu.</p>
   </div>
   <a class="przycisk" href="#projekty">Zobacz projekty</a>
 </div>
@@ -49,7 +50,8 @@
     <p class="pytanie">Podczas praktyk w Urzędzie Miasta i Gminy porównałem powierzchnię zabudowy, funkcje budynków i liczbę mieszkańców w poszczególnych obrębach.</p>
   </div>
   <figure class="obraz">
-    <a href="projekty/katy-wroclawskie/index.html"><img src="assets/img/katy-na-mieszkanca-1000.webp" srcset="assets/img/katy-na-mieszkanca-1000.webp 1000w, assets/img/katy-na-mieszkanca-2600.webp 2600w" sizes="(min-width: 60rem) 46rem, 92vw" width="2600" height="2364" alt="Mapa powierzchni zabudowy na mieszkańca w obrębach gminy Kąty Wrocławskie, od 50,6 m² w Smolcu do 2250,5 m² w Nowej Wsi Wrocławskiej" fetchpriority="high"></a>
+    <a href="projekty/katy-wroclawskie/index.html"><img src="assets/img/katy-na-mieszkanca-1000.webp" srcset="assets/img/katy-na-mieszkanca-1000.webp 1000w, assets/img/katy-na-mieszkanca-1600.webp 1600w, assets/img/katy-na-mieszkanca-2600.webp 2600w" sizes="(min-width: 60rem) 49rem, 92vw" width="2600" height="2364" alt="Mapa powierzchni zabudowy na mieszkańca w obrębach gminy Kąty Wrocławskie, od 50,6 m² w Smolcu do 2250,5 m² w Nowej Wsi Wrocławskiej" fetchpriority="high"></a>
+    <a class="powieksz" href="assets/img/katy-na-mieszkanca-2600.webp" data-powieksz><span>Powiększ mapę i legendę</span></a>
 
   <div class="legenda">
     <p>Powierzchnia zabudowy na mieszkańca</p>
@@ -70,8 +72,8 @@
     <p class="pytanie">Jaki był bilans objętości wykopu i nasypu w granicach złoża Czernica III?</p>
   </div>
   <figure class="obraz">
-    <a href="projekty/czernica-iii/index.html" tabindex="-1" aria-hidden="true"><img src="assets/img/czernica-model-3d-1400.webp" srcset="assets/img/czernica-model-3d-800.webp 800w, assets/img/czernica-model-3d-1400.webp 1400w, assets/img/czernica-model-3d-2057.webp 2057w" sizes="(min-width: 60rem) 46rem, 92vw" width="2057" height="870" alt="" loading="lazy"></a>
-    <p class="skala"><span>162,79 m</span><i></i><span>243,92 m n.p.m.</span></p>
+    <a href="projekty/czernica-iii/index.html"><img src="assets/img/czernica-model-3d-1400.webp" srcset="assets/img/czernica-model-3d-800.webp 800w, assets/img/czernica-model-3d-1400.webp 1400w, assets/img/czernica-model-3d-2057.webp 2057w" sizes="(min-width: 60rem) 49rem, 92vw" width="2057" height="870" alt="Model 3D wyrobiska Czernica III: zielone dno głębokiego zagłębienia, żółte skarpy i czerwone, najwyższe tereny wokół" loading="lazy"></a>
+    <p class="skala"><span class="ukryty">Wysokość od </span><span>162,79 m</span><i></i><span class="ukryty"> do </span><span>243,92 m n.p.m.</span></p>
     <figcaption>Model TIN wyrobiska w widoku 3D, ArcGIS Pro. Podkład: Esri, TomTom, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, GIS User Community.</figcaption>
   </figure>
   <div class="odpowiedz">
@@ -83,20 +85,20 @@
 
 <article class="projekt">
   <div class="temat">
-    <h2>Ile budynków mieszkalnych w gminie Kobierzyce leży daleko od przystanku?</h2>
-    <p class="pytanie">MiniAPI · projekt zespołowy. Analiza pokazuje, które budynki mieszkalne leżą dalej niż 500 m w linii prostej od czynnego przystanku i gdzie warto rozważyć nowe lokalizacje.</p>
+    <h2>Jak zmieniłaby się dostępność przystanków po dodaniu 10 lokalizacji?</h2>
+    <p class="pytanie">MiniAPI, projekt zespołowy. Obszar: gmina Kobierzyce. Analiza pokazuje, które budynki mieszkalne leżą dalej niż 500 m od czynnego przystanku i gdzie warto rozważyć nowe lokalizacje.</p>
   </div>
   <figure class="obraz">
-    <a href="assets/img/kobierzyce-przystanki-2600.webp"><img src="assets/img/kobierzyce-przystanki-1200.webp" srcset="assets/img/kobierzyce-przystanki-1200.webp 1200w, assets/img/kobierzyce-przystanki-2600.webp 2600w" sizes="(min-width: 60rem) 46rem, 92vw" width="2600" height="1838" alt="Mapa gminy Kobierzyce: budynki mieszkalne według odległości w linii prostej od czynnego przystanku i dziesięć propozycji nowych przystanków" loading="lazy"></a>
+    <a href="assets/img/kobierzyce-przystanki-2600.webp" data-powieksz><img class="kadr" src="assets/img/kobierzyce-kadr-700.webp" srcset="assets/img/kobierzyce-kadr-700.webp 700w, assets/img/kobierzyce-kadr-1234.webp 1234w" sizes="(min-width: 60rem) 28rem, 92vw" width="1234" height="1841" alt="Mapa gminy Kobierzyce: budynki mieszkalne według odległości w linii prostej od czynnego przystanku i dziesięć propozycji nowych przystanków" loading="lazy"><span>Powiększ cały arkusz mapy</span></a>
     <div class="legenda">
-      <p>Odległość budynku od przystanku</p>
-      <ul><li><i style="background:#2d8a6e"></i><span>do 300 m</span></li><li><i style="background:#86c097"></i><span>300–500 m</span></li><li><i style="background:#e8b04a"></i><span>500–1000 m</span></li><li><i style="background:#c04a4e"></i><span>powyżej 1000 m</span></li></ul>
+      <p>Odległość budynku mieszkalnego od przystanku</p>
+      <ul><li><i style="background:#2d8a6e"></i><span>do 300 m</span></li><li><i style="background:#86c097"></i><span>300–500 m</span></li><li><i style="background:#e8b04a"></i><span>500–1000 m</span></li><li><i style="background:#c04a4e"></i><span>powyżej 1000 m</span></li><li><i class="punkt" style="background:#1b6a9c"></i><span>czynny przystanek</span></li><li><i class="punkt romb" style="background:#ef8d2f"></i><span>proponowana lokalizacja</span></li></ul>
     </div>
-    <figcaption>Politechnika Wrocławska. Dane: BDOT10k (GUGiK). Kliknij mapę, aby otworzyć ją w pełnym rozmiarze.</figcaption>
+    <figcaption>Politechnika Wrocławska. Dane: BDOT10k (GUGiK). Kadr mapy, podziałka jest na całym arkuszu.</figcaption>
   </figure>
   <div class="odpowiedz">
-    <p class="liczba">434 budynki <small>poza zasięgiem 500 m, czyli 6,9% z 6298 budynków mieszkalnych</small></p>
-    <p>W scenariuszu z dziesięcioma nowymi przystankami poza zasięgiem zostaje 60 budynków. To propozycje z analizy, a nie zatwierdzone lokalizacje. Dane o zabudowie i 216 czynnych przystankach pochodzą z BDOT10k.</p>
+    <p class="liczba">Z 93,1% do 99,0% <small>budynków mieszkalnych w promieniu 500 m od przystanku</small></p>
+    <p>Odległość w linii prostej. Poza zasięgiem pozostałoby 60 z 6298 budynków, a obecnie jest ich 434. Nowe przystanki to propozycje z analizy, a nie zatwierdzone lokalizacje. Dane o zabudowie i 216 czynnych przystankach pochodzą z BDOT10k.</p>
     <p>Odległości obliczono w bazie przestrzennej. Proponowane przystanki leżą wzdłuż dróg, co najmniej 300 m od istniejących. Powstały też mapa w QGIS i aplikacja internetowa, która wyznacza trasy piesze po sieci OpenStreetMap.</p>
     <p class="narzedzia">QGIS, SQLite/SpatiaLite, SQL, Python, FastAPI, Leaflet, Docker, GitHub Actions.</p>
   </div>
@@ -108,7 +110,7 @@
     <p class="pytanie">Które obiekty da się rozdzielić na podstawie samej geometrii?</p>
   </div>
   <figure class="obraz">
-    <a href="projekty/chmury-punktow/index.html"><img src="assets/img/chmury-zlaczone-pietra-700.webp" srcset="assets/img/chmury-zlaczone-pietra-700.webp 700w, assets/img/chmury-zlaczone-pietra-1028.webp 1028w" sizes="(min-width: 60rem) 46rem, 92vw" width="1028" height="739" alt="Chmura punktów całego budynku na wprost: dwa piętra ze ścianami, oknami i drzwiami" loading="lazy"></a>
+    <a href="projekty/chmury-punktow/index.html"><img src="assets/img/chmury-zlaczone-pietra-700.webp" srcset="assets/img/chmury-zlaczone-pietra-700.webp 700w, assets/img/chmury-zlaczone-pietra-1028.webp 1028w" sizes="(min-width: 60rem) 49rem, 92vw" width="1028" height="739" alt="Chmura punktów całego budynku na wprost: dwa piętra ze ścianami, oknami i drzwiami" loading="lazy"></a>
     <figcaption>Piętra II i III budynku po oczyszczeniu i połączeniu skanów, widok na wprost, CloudCompare.</figcaption>
   </figure>
   <div class="odpowiedz">
@@ -124,13 +126,17 @@
     <p class="pytanie">Która metoda najlepiej odtwarza stężenia zmierzone na stacjach?</p>
   </div>
   <figure class="obraz">
-    <a href="assets/img/pm10-kriging-2021-2400.webp"><img src="assets/img/pm10-kriging-2021-1000.webp" srcset="assets/img/pm10-kriging-2021-1000.webp 1000w, assets/img/pm10-kriging-2021-2400.webp 2400w" sizes="(min-width: 60rem) 46rem, 92vw" width="2400" height="1697" alt="Mapa średnich stężeń PM10 w Polsce w 2021 r. metodą krigingu: od 17,3 µg/m³ na północnym zachodzie do 30,4 µg/m³ na południu i w rejonie Poznania" loading="lazy"></a>
-    <figcaption>Średnie stężenia PM10 w 2021 r., kriging prosty z modelem sferycznym, ArcGIS Pro. Kliknij mapę, aby otworzyć ją w pełnym rozmiarze.</figcaption>
+    <a href="assets/img/pm10-kriging-2021-2400.webp" data-powieksz><img src="assets/img/pm10-kriging-2021-1000.webp" srcset="assets/img/pm10-kriging-2021-1000.webp 1000w, assets/img/pm10-kriging-2021-1600.webp 1600w, assets/img/pm10-kriging-2021-2400.webp 2400w" sizes="(min-width: 60rem) 49rem, 92vw" width="2400" height="1697" alt="Mapa średnich stężeń PM10 w Polsce w 2021 r. metodą krigingu: od 17,3 µg/m³ na północnym zachodzie do 30,4 µg/m³ na południu i w rejonie Poznania" loading="lazy"><span>Powiększ mapę i legendę</span></a>
+    <div class="legenda">
+      <p>Średnie stężenie PM10 w 2021 r. [µg/m³]</p>
+      <ul><li><i style="background:#003d2f"></i><span>17,3–19,5</span></li><li><i style="background:#076a62"></i><span>19,6–21,1</span></li><li><i style="background:#46a39a"></i><span>21,2–22,5</span></li><li><i style="background:#99d8ce"></i><span>22,6–23,4</span></li><li><i style="background:#dcefed"></i><span>23,5–24,3</span></li><li><i style="background:#f7efdb"></i><span>24,4–25,1</span></li><li><i style="background:#e7ce95"></i><span>25,2–26,1</span></li><li><i style="background:#c68f3f"></i><span>26,2–27,3</span></li><li><i style="background:#93560d"></i><span>27,4–28,5</span></li><li><i style="background:#543005"></i><span>28,6–30,4</span></li></ul>
+    </div>
+    <figcaption>Średnie stężenia PM10 w 2021 r., kriging prosty z modelem sferycznym, ArcGIS Pro.</figcaption>
   </figure>
   <div class="odpowiedz">
     <p class="liczba">RMS 3,55 µg/m³ <small>najniższy błąd w walidacji krzyżowej, kriging</small></p>
     <p>Porównałem trzy metody. Wyniki były zbliżone: RBFF miała błąd 3,59 µg/m³, a IDW 3,60 µg/m³. Przewaga krigingu jest więc niewielka.</p>
-    <p><a href="assets/docs/pm10-polska.pptx" download>Pobierz prezentację PPTX (10 MB)</a></p>
+    <p><a href="assets/docs/pm10-polska.pdf" target="_blank" rel="noopener">Otwórz prezentację w nowej karcie (PDF, 2 MB)</a></p>
   </div>
 </article>
 
@@ -156,9 +162,9 @@
     <h2>O mnie</h2>
     <p>Nazywam się Adrian Barbasiewicz. Studiuję geoinformatykę na Politechnice Wrocławskiej. Studia inżynierskie kończę w lutym 2027 r. Szukam pracy jako analityk GIS lub specjalista ds. danych przestrzennych.</p>
     <h3>Doświadczenie</h3>
-    <dl class="umiejetnosci">
-      <div><dt>Praktyki, sierpień 2026</dt><dd><strong>Urząd Miasta i Gminy Kąty Wrocławskie</strong>, GIS i gospodarka przestrzenna. Analizowałem zabudowę, użytkowanie gruntów, klasy bonitacyjne i zmiany demograficzne na danych EGiB i BDOT10k. Przygotowałem mapy tematyczne i opracowania do druku wielkoformatowego. Poznałem procedurę sporządzania planu ogólnego gminy.</dd></div>
+    <dl class="umiejetnosci doswiadczenie">
       <div><dt>Obecnie</dt><dd><strong>Asystent ds. wsparcia sprzedaży</strong> w firmie sprzedającej geodezyjno-budowlane odbiorniki GNSS. Kalibruję i serwisuję sprzęt, wystawiam licencje, przygotowuję oferty i pomagam klientom.</dd></div>
+      <div><dt>Praktyki, sierpień 2026</dt><dd><strong>Urząd Miasta i Gminy Kąty Wrocławskie</strong>, GIS i gospodarka przestrzenna. Analizowałem zabudowę, użytkowanie gruntów, klasy bonitacyjne i zmiany demograficzne na danych EGiB i BDOT10k. Przygotowałem mapy tematyczne i opracowania do druku wielkoformatowego. Poznałem procedurę sporządzania planu ogólnego gminy.</dd></div>
     </dl>
   </div>
   <div>
@@ -167,7 +173,7 @@
       <div><dt>GIS i kartografia</dt><dd>QGIS, ArcGIS Pro, ArcGIS Online, Field Maps, Experience Builder, mapy tematyczne</dd></div>
       <div><dt>Analizy przestrzenne</dt><dd>analizy wielokryterialne (MCDA), interpolacja IDW, RBFF i kriging, geostatystyka</dd></div>
       <div><dt>LiDAR i modele 3D</dt><dd>CloudCompare, klasyfikacja CANUPO, modele TIN i GRID, nachylenie, ekspozycja, profile, Cut and Fill</dd></div>
-      <div><dt>Teledetekcja</dt><dd>analiza zobrazowań</dd></div>
+      <div><dt>Teledetekcja</dt><dd>zobrazowania Sentinel-2 i Landsat, wskaźniki spektralne (NDVI, NDBI), temperatura powierzchni terenu, klasyfikacja nadzorowana (Random Forest, SVM)</dd></div>
       <div><dt>Bazy danych i automatyzacja</dt><dd>SQLite/SpatiaLite, podstawy SQL i Pythona, API, Docker i GitHub Actions na poziomie projektu grupowego. Skrypty usprawniające analizy przygotowuję z pomocą narzędzi AI.</dd></div>
     </dl>
   </div>
@@ -178,7 +184,7 @@
     <h2>Kontakt</h2>
     <p>Chętnie porozmawiam o pracy przy projektach GIS, LiDAR i analizie danych przestrzennych. Jeśli potrzebują Państwo analizy lub mapy, proszę napisać, jakiego obszaru dotyczy i jakie dane są dostępne.</p>
   </div>
-  <p class="adres"><a href="mailto:adrian.barbasiewicz@icloud.com">adrian.barbasiewicz@icloud.com</a><br><a href="https://www.linkedin.com/in/adrian-barbasiewicz-380842368/" target="_blank" rel="noopener">Profil na LinkedIn</a></p>
+  <p class="adres"><a href="mailto:adrian.barbasiewicz@icloud.com">adrian.barbasiewicz@icloud.com</a><br><a href="https://www.linkedin.com/in/adrian-barbasiewicz-380842368/" target="_blank" rel="noopener">Profil na LinkedIn</a><br><a href="https://github.com/Adrian21155" target="_blank" rel="noopener">Profil na GitHubie</a></p>
 </section>
 </main>
 <footer class="dol">
