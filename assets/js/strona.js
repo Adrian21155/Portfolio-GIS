@@ -13,6 +13,7 @@ lupa.innerHTML = `
 const obraz = lupa.querySelector("img");
 const okno = lupa.querySelector(".okno");
 const skala = lupa.querySelector("[data-skala]");
+const telefon = matchMedia("(max-width: 47.99rem)");
 
 function ustawSkale(pelna) {
   lupa.classList.toggle("pelna", pelna);
@@ -42,14 +43,17 @@ if (odnosniki.length) document.body.append(lupa);
 odnosniki.forEach((a) => {
   const guzik = document.createElement("button");
   guzik.type = "button";
+  guzik.className = a.className;
   guzik.append(...a.childNodes);
   a.replaceWith(guzik);
   guzik.addEventListener("click", () => {
-    const zrodlo = guzik.querySelector("img");
+    const zrodlo = guzik.closest("figure").querySelector("img");
     obraz.src = a.href;
     obraz.alt = zrodlo.alt;
-    ustawSkale(false);
+    // Na telefonie dopasowana mapa byłaby tak samo mała jak na stronie.
+    ustawSkale(telefon.matches);
     lupa.showModal();
+    okno.scrollTo(0, 0);
   });
 });
 

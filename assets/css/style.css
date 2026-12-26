@@ -69,6 +69,8 @@ a:hover{color:var(--akcent-ciemny);text-decoration-thickness:2px}
 .obraz a{display:block;background:var(--pole);border:1px solid var(--linia);transition:border-color .15s}
 .obraz a:hover{border-color:var(--akcent)}
 .obraz img{width:100%}
+.obraz .powieksz{border-top:0}
+.obraz .powieksz span{border-top:0}
 .waska{max-width:56rem}
 figcaption{font-size:.9375rem;line-height:1.5;color:var(--tekst-2);margin-top:.6rem}
 @media(min-width:60rem){
@@ -120,10 +122,10 @@ figcaption{font-size:.9375rem;line-height:1.5;color:var(--tekst-2);margin-top:.6
 .tytul .pytanie{font-size:clamp(1.125rem,1.8vw,1.3rem);margin:0}
 .wniosek{border-block:1px solid var(--linia);padding-block:1.5rem;margin-block:1.75rem;display:grid;gap:1rem 3rem}
 @media(min-width:48rem){.wniosek{grid-template-columns:auto minmax(0,40rem);align-items:center}}
-.mapa button{display:block;width:100%;padding:0;border:1px solid var(--linia);background:var(--pole);cursor:zoom-in;transition:border-color .15s}
-.mapa button:hover{border-color:var(--akcent)}
-.mapa button img{width:100%}
-.mapa button span,.mapa a span{display:block;border-top:1px solid var(--linia);color:var(--akcent);font:600 .9375rem/1 var(--sans);padding:.65rem .75rem;text-align:right}
+:is(.mapa,.obraz) button{display:block;width:100%;padding:0;border:1px solid var(--linia);background:var(--pole);cursor:zoom-in;transition:border-color .15s}
+:is(.mapa,.obraz) button:hover{border-color:var(--akcent)}
+:is(.mapa,.obraz) button img{width:100%}
+:is(.mapa,.obraz) :is(button,a) span{display:block;border-top:1px solid var(--linia);color:var(--akcent);font:600 .9375rem/1 var(--sans);padding:.65rem .75rem;text-align:right}
 .tresc{display:grid;gap:2rem;margin-top:3rem}
 .spis ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
 .spis a{display:inline-block;padding-block:.3rem}
@@ -195,6 +197,7 @@ pre{background:var(--pole);border:1px solid var(--linia);padding:1rem;overflow-x
 .lupa img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
 .lupa.pelna .okno{display:block}
 .lupa.pelna img{max-width:none;max-height:none;cursor:zoom-out}
+@media(max-width:47.99rem){.lupa.pelna img{max-width:75rem}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.gora,.spis,.akcje,.dalej,.mapa button span{display:none}body{background:#fff}}

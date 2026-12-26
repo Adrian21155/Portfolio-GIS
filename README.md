@@ -22,7 +22,7 @@ W 2025 r. na mieszkańca przypadało średnio **131 m² powierzchni zabudowy** w
 
 W ArcGIS Pro obliczyłem bilans wykopu i nasypu metodą Cut and Fill na modelu TIN. W granicach złoża objętość wykopu była o **1,95 mln m³** większa od objętości nasypu.
 
-[Skrót PDF](assets/docs/czernica-iii.pdf) · [Pełna prezentacja PDF](assets/docs/czernica-iii-pelna.pdf) · [PowerPoint](assets/docs/czernica-iii-pelna.pptx)
+[Zobacz projekt na pięciu slajdach (PDF)](assets/docs/czernica-iii.pdf)
 
 ### [Klasyfikacja chmur punktów w CloudCompare](https://adrian21155.github.io/Portfolio-GIS/projekty/chmury-punktow/)
 
@@ -32,7 +32,7 @@ W CloudCompare przygotowałem chmurę **66,5 mln punktów** ze skanów z sześci
 
 ## Pozostałe projekty
 
-- **MiniAPI — dostępność przystanków w gminie Kobierzyce** (projekt zespołowy). [Mapa dostępności](assets/img/kobierzyce-przystanki-2600.webp)
+- **MiniAPI — dostępność przystanków w gminie Kobierzyce** (projekt zespołowy). Po dodaniu 10 lokalizacji udział budynków mieszkalnych w promieniu 500 m od przystanku wzrósłby z 93,1% do 99,0%. Odległość w linii prostej. [Mapa dostępności](assets/img/kobierzyce-przystanki-2600.webp)
 
 - **PM10 w Polsce** — porównałem interpolację IDW, funkcji radialnych i kriging. Najniższy błąd RMS w walidacji krzyżowej miał kriging (3,55 µg/m³). [Prezentacja PowerPoint](assets/docs/pm10-polska.pptx)
 - **Mobilny GIS** — przeprowadziłem inwentaryzację terenową i analizę zagrożenia powodziowego we Wrocławiu w ArcGIS Field Maps i ArcGIS Online.

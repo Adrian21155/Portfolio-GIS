@@ -20,6 +20,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/strona.js"></script>
 </head>
 <body>
 <a class="pomin" href="#tresc">Przejdź do treści</a>
@@ -37,7 +38,7 @@
 <div class="wstep">
   <div>
     <h1>GIS Data Analyst</h1>
-    <p>Analizuję dane o terenie, zabudowie i transporcie. W QGIS i ArcGIS Pro przygotowuję mapy, porównuję warianty i sprawdzam, jak dobór wskaźników wpływa na wyniki.</p>
+    <p>Analizuję dane przestrzenne dotyczące terenu, zabudowy, transportu i środowiska. W QGIS i ArcGIS Pro porównuję warianty, a z chmur punktów LiDAR tworzę modele terenu.</p>
   </div>
   <a class="przycisk" href="#projekty">Zobacz projekty</a>
 </div>
@@ -50,6 +51,7 @@
   </div>
   <figure class="obraz">
     <a href="projekty/katy-wroclawskie/index.html"><img src="assets/img/katy-na-mieszkanca-1000.webp" srcset="assets/img/katy-na-mieszkanca-1000.webp 1000w, assets/img/katy-na-mieszkanca-2600.webp 2600w" sizes="(min-width: 60rem) 46rem, 92vw" width="2600" height="2364" alt="Mapa powierzchni zabudowy na mieszkańca w obrębach gminy Kąty Wrocławskie, od 50,6 m² w Smolcu do 2250,5 m² w Nowej Wsi Wrocławskiej" fetchpriority="high"></a>
+    <a class="powieksz" href="assets/img/katy-na-mieszkanca-2600.webp" data-powieksz><span>Powiększ mapę i legendę</span></a>
 
   <div class="legenda">
     <p>Powierzchnia zabudowy na mieszkańca</p>
@@ -83,20 +85,20 @@
 
 <article class="projekt">
   <div class="temat">
-    <h2>Ile budynków mieszkalnych w gminie Kobierzyce leży daleko od przystanku?</h2>
-    <p class="pytanie">MiniAPI · projekt zespołowy. Analiza pokazuje, które budynki mieszkalne leżą dalej niż 500 m w linii prostej od czynnego przystanku i gdzie warto rozważyć nowe lokalizacje.</p>
+    <h2>Jak zmieniłaby się dostępność przystanków po dodaniu 10 lokalizacji?</h2>
+    <p class="pytanie">MiniAPI, projekt zespołowy. Obszar: gmina Kobierzyce. Analiza pokazuje, które budynki mieszkalne leżą dalej niż 500 m od czynnego przystanku i gdzie warto rozważyć nowe lokalizacje.</p>
   </div>
   <figure class="obraz">
-    <a href="assets/img/kobierzyce-przystanki-2600.webp"><img src="assets/img/kobierzyce-przystanki-1200.webp" srcset="assets/img/kobierzyce-przystanki-1200.webp 1200w, assets/img/kobierzyce-przystanki-2600.webp 2600w" sizes="(min-width: 60rem) 46rem, 92vw" width="2600" height="1838" alt="Mapa gminy Kobierzyce: budynki mieszkalne według odległości w linii prostej od czynnego przystanku i dziesięć propozycji nowych przystanków" loading="lazy"></a>
+    <a href="assets/img/kobierzyce-przystanki-2600.webp" data-powieksz><img src="assets/img/kobierzyce-przystanki-1200.webp" srcset="assets/img/kobierzyce-przystanki-1200.webp 1200w, assets/img/kobierzyce-przystanki-2600.webp 2600w" sizes="(min-width: 60rem) 46rem, 92vw" width="2600" height="1838" alt="Mapa gminy Kobierzyce: budynki mieszkalne według odległości w linii prostej od czynnego przystanku i dziesięć propozycji nowych przystanków" loading="lazy"><span>Powiększ mapę i legendę</span></a>
     <div class="legenda">
       <p>Odległość budynku od przystanku</p>
       <ul><li><i style="background:#2d8a6e"></i><span>do 300 m</span></li><li><i style="background:#86c097"></i><span>300–500 m</span></li><li><i style="background:#e8b04a"></i><span>500–1000 m</span></li><li><i style="background:#c04a4e"></i><span>powyżej 1000 m</span></li></ul>
     </div>
-    <figcaption>Politechnika Wrocławska. Dane: BDOT10k (GUGiK). Kliknij mapę, aby otworzyć ją w pełnym rozmiarze.</figcaption>
+    <figcaption>Politechnika Wrocławska. Dane: BDOT10k (GUGiK).</figcaption>
   </figure>
   <div class="odpowiedz">
-    <p class="liczba">434 budynki <small>poza zasięgiem 500 m, czyli 6,9% z 6298 budynków mieszkalnych</small></p>
-    <p>W scenariuszu z dziesięcioma nowymi przystankami poza zasięgiem zostaje 60 budynków. To propozycje z analizy, a nie zatwierdzone lokalizacje. Dane o zabudowie i 216 czynnych przystankach pochodzą z BDOT10k.</p>
+    <p class="liczba">Z 93,1% do 99,0% <small>budynków mieszkalnych w promieniu 500 m od przystanku</small></p>
+    <p>Odległość w linii prostej. Poza zasięgiem pozostałoby 60 z 6298 budynków, a obecnie jest ich 434. Nowe przystanki to propozycje z analizy, a nie zatwierdzone lokalizacje. Dane o zabudowie i 216 czynnych przystankach pochodzą z BDOT10k.</p>
     <p>Odległości obliczono w bazie przestrzennej. Proponowane przystanki leżą wzdłuż dróg, co najmniej 300 m od istniejących. Powstały też mapa w QGIS i aplikacja internetowa, która wyznacza trasy piesze po sieci OpenStreetMap.</p>
     <p class="narzedzia">QGIS, SQLite/SpatiaLite, SQL, Python, FastAPI, Leaflet, Docker, GitHub Actions.</p>
   </div>
@@ -124,8 +126,12 @@
     <p class="pytanie">Która metoda najlepiej odtwarza stężenia zmierzone na stacjach?</p>
   </div>
   <figure class="obraz">
-    <a href="assets/img/pm10-kriging-2021-2400.webp"><img src="assets/img/pm10-kriging-2021-1000.webp" srcset="assets/img/pm10-kriging-2021-1000.webp 1000w, assets/img/pm10-kriging-2021-2400.webp 2400w" sizes="(min-width: 60rem) 46rem, 92vw" width="2400" height="1697" alt="Mapa średnich stężeń PM10 w Polsce w 2021 r. metodą krigingu: od 17,3 µg/m³ na północnym zachodzie do 30,4 µg/m³ na południu i w rejonie Poznania" loading="lazy"></a>
-    <figcaption>Średnie stężenia PM10 w 2021 r., kriging prosty z modelem sferycznym, ArcGIS Pro. Kliknij mapę, aby otworzyć ją w pełnym rozmiarze.</figcaption>
+    <a href="assets/img/pm10-kriging-2021-2400.webp" data-powieksz><img src="assets/img/pm10-kriging-2021-1000.webp" srcset="assets/img/pm10-kriging-2021-1000.webp 1000w, assets/img/pm10-kriging-2021-2400.webp 2400w" sizes="(min-width: 60rem) 46rem, 92vw" width="2400" height="1697" alt="Mapa średnich stężeń PM10 w Polsce w 2021 r. metodą krigingu: od 17,3 µg/m³ na północnym zachodzie do 30,4 µg/m³ na południu i w rejonie Poznania" loading="lazy"><span>Powiększ mapę i legendę</span></a>
+    <div class="legenda">
+      <p>Średnie stężenie PM10 w 2021 r. [µg/m³]</p>
+      <ul><li><i style="background:#003d2f"></i><span>17,3–19,5</span></li><li><i style="background:#076a62"></i><span>19,6–21,1</span></li><li><i style="background:#46a39a"></i><span>21,2–22,5</span></li><li><i style="background:#99d8ce"></i><span>22,6–23,4</span></li><li><i style="background:#dcefed"></i><span>23,5–24,3</span></li><li><i style="background:#f7efdb"></i><span>24,4–25,1</span></li><li><i style="background:#e7ce95"></i><span>25,2–26,1</span></li><li><i style="background:#c68f3f"></i><span>26,2–27,3</span></li><li><i style="background:#93560d"></i><span>27,4–28,5</span></li><li><i style="background:#543005"></i><span>28,6–30,4</span></li></ul>
+    </div>
+    <figcaption>Średnie stężenia PM10 w 2021 r., kriging prosty z modelem sferycznym, ArcGIS Pro.</figcaption>
   </figure>
   <div class="odpowiedz">
     <p class="liczba">RMS 3,55 µg/m³ <small>najniższy błąd w walidacji krzyżowej, kriging</small></p>
