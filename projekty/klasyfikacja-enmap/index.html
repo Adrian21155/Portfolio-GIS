@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokrycie terenu z danych satelitarnych EnMAP | Adrian Barbasiewicz</title>
+<meta name="description" content="Klasyfikacja nadzorowana zobrazowania hiperspektralnego EnMAP w ArcGIS Pro. Porównanie Random Forest, SVM i U-Net na 157 punktach kontrolnych.">
+<link rel="canonical" href="https://adrian21155.github.io/Portfolio-GIS/projekty/klasyfikacja-enmap/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Pokrycie terenu z danych satelitarnych EnMAP | Adrian Barbasiewicz">
+<meta property="og:description" content="Klasyfikacja nadzorowana zobrazowania hiperspektralnego EnMAP w ArcGIS Pro. Porównanie Random Forest, SVM i U-Net na 157 punktach kontrolnych.">
+<meta property="og:url" content="https://adrian21155.github.io/Portfolio-GIS/projekty/klasyfikacja-enmap/">
+<meta property="og:image" content="https://adrian21155.github.io/Portfolio-GIS/assets/img/og-enmap.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa pokrycia terenu z klasyfikacji Random Forest">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script defer src="../../assets/js/strona.js"></script>
+</head>
+<body>
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+<header class="gora">
+  <nav class="arkusz" aria-label="Główna">
+    <a class="podpis" href="../../index.html">Adrian Barbasiewicz</a>
+    <ul>
+      <li><a href="../../index.html#projekty">Projekty</a></li>
+      <li><a href="../../index.html#o-mnie">O mnie</a></li>
+      <li><a href="../../index.html#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="tresc" class="arkusz">
+<div class="tytul">
+  <h1>Pokrycie terenu z danych satelitarnych EnMAP</h1>
+  <p class="pytanie">Która z trzech metod najlepiej rozpoznaje pokrycie terenu na zobrazowaniu hiperspektralnym?</p>
+  <p class="meta">Okolice Lipska, zobrazowanie z 25 września 2023 r. ArcGIS Pro, 2026. Projekt samodzielny, wykonany na studiach.</p>
+</div>
+<figure class="mapa">
+  <a href="../../assets/img/enmap-random-forest-2600.webp" data-powieksz><img src="../../assets/img/enmap-random-forest-1000.webp" srcset="../../assets/img/enmap-random-forest-1000.webp 1000w, ../../assets/img/enmap-random-forest-1600.webp 1600w, ../../assets/img/enmap-random-forest-2600.webp 2600w" sizes="(min-width: 92rem) 85rem, 92vw" width="2600" height="1847" alt="Mapa pokrycia terenu w okolicach Lipska w sześciu klasach: drzewa, trawa, woda, gleba, droga i teren zabudowany" fetchpriority="high"><span>Powiększ mapę i legendę</span></a>
+  <div class="legenda">
+    <p>Klasy pokrycia terenu</p>
+    <ul><li><i style="background:#267300"></i><span>drzewa</span></li><li><i style="background:#4cff00"></i><span>trawa</span></li><li><i style="background:#0070ff"></i><span>woda</span></li><li><i style="background:#895a44"></i><span>gleba</span></li><li><i style="background:#000"></i><span>droga</span></li><li><i style="background:#e69800"></i><span>teren zabudowany</span></li></ul>
+  </div>
+  <figcaption>Wynik klasyfikacji Random Forest. Dane: EnMAP © DLR. Podkład: Esri, CGIAR, USGS.</figcaption>
+</figure>
+<div class="wniosek">
+  <p class="liczba">55,4% <small>dokładność ogólna Random Forest</small></p>
+  <p>Random Forest miał najwyższy wynik, ale przewaga jest niewielka: SVM uzyskał 51,6%, a U-Net 48,4%. We wszystkich metodach najczęstszym błędem było uznanie trawy za odsłoniętą glebę.</p>
+</div>
+<div class="tresc">
+<nav class="spis" aria-label="Na tej stronie"><ul><li><a href="#problem">Problem</a></li><li><a href="#dane">Dane</a></li><li><a href="#metoda">Metoda</a></li><li><a href="#wynik">Wynik</a></li><li><a href="#ograniczenia">Ograniczenia</a></li></ul></nav>
+<div class="sekcje">
+<section id="problem">
+<h2>Problem</h2>
+<p>Zobrazowanie hiperspektralne zapisuje odbicie światła w setkach wąskich kanałów. Dzięki temu można odróżnić powierzchnie, które na zwykłym zdjęciu wyglądają podobnie.</p>
+<p>Sprawdziłem, jak trzy klasyfikatory radzą sobie z podziałem tego samego obrazu na sześć klas pokrycia terenu.</p>
+</section>
+<section id="dane">
+<h2>Dane</h2>
+<ul>
+<li>Zobrazowanie z niemieckiego satelity EnMAP: 2024 × 1214 pikseli i 205 kanałów w zakresie od 418 do 2445 nm.</li>
+<li>100 poligonów treningowych, które wyznaczyłem na podstawie kompozycji w barwach naturalnych.</li>
+<li>157 punktów kontrolnych rozmieszczonych losowo w warstwach klas. Punkty leżące w poligonach treningowych usunąłem.</li>
+</ul>
+</section>
+<section id="metoda">
+<h2>Metoda</h2>
+<ol>
+<li>W ArcGIS Pro wykonałem klasyfikację nadzorowaną metodami Random Forest i SVM na tych samych próbkach, z domyślnymi parametrami.</li>
+<li>Do sieci U-Net przygotowałem 787 kafli po 32 × 32 piksele, wytrenowałem model i sklasyfikowałem nim cały obraz.</li>
+<li>Każdemu punktowi kontrolnemu przypisałem rzeczywistą klasę na podstawie mapy bazowej.</li>
+<li>Dla każdej metody policzyłem macierz błędów, dokładność ogólną, współczynnik kappa i miarę F1.</li>
+</ol>
+</section>
+<section id="wynik">
+<h2>Wynik</h2>
+<div class="tabela stos"><table role="table">
+<caption>Zgodność z punktami kontrolnymi</caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Metoda</th><th role="columnheader" scope="col" class="lb">Poprawne punkty</th><th role="columnheader" scope="col" class="lb">Dokładność ogólna</th><th role="columnheader" scope="col" class="lb">Kappa</th><th role="columnheader" scope="col" class="lb">Średnia F1</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Random Forest</th><td role="cell" class="lb" data-l="Poprawne punkty">87 z 157</td><td role="cell" class="lb" data-l="Dokładność ogólna">55,4%</td><td role="cell" class="lb" data-l="Kappa">0,42</td><td role="cell" class="lb" data-l="Średnia F1">0,58</td></tr>
+<tr role="row"><th role="rowheader" scope="row">SVM</th><td role="cell" class="lb" data-l="Poprawne punkty">81 z 157</td><td role="cell" class="lb" data-l="Dokładność ogólna">51,6%</td><td role="cell" class="lb" data-l="Kappa">0,38</td><td role="cell" class="lb" data-l="Średnia F1">0,55</td></tr>
+<tr role="row"><th role="rowheader" scope="row">U-Net</th><td role="cell" class="lb" data-l="Poprawne punkty">76 z 157</td><td role="cell" class="lb" data-l="Dokładność ogólna">48,4%</td><td role="cell" class="lb" data-l="Kappa">0,34</td><td role="cell" class="lb" data-l="Średnia F1">0,47</td></tr>
+</tbody></table></div>
+<p>Z 53 punktów trawy Random Forest uznał za glebę 25, SVM 26, a U-Net 27. Druga trudna klasa to drogi, które często mieszały się z innymi powierzchniami.</p>
+<div class="tabela stos"><table role="table">
+<caption>Miara F1 w klasach. Im bliżej 1, tym lepiej</caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Klasa</th><th role="columnheader" scope="col" class="lb">Punkty</th><th role="columnheader" scope="col" class="lb">Random Forest</th><th role="columnheader" scope="col" class="lb">SVM</th><th role="columnheader" scope="col" class="lb">U-Net</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">drzewa</th><td role="cell" class="lb" data-l="Punkty">32</td><td role="cell" class="lb" data-l="Random Forest">0,64</td><td role="cell" class="lb" data-l="SVM">0,64</td><td role="cell" class="lb" data-l="U-Net">0,68</td></tr>
+<tr role="row"><th role="rowheader" scope="row">trawa</th><td role="cell" class="lb" data-l="Punkty">53</td><td role="cell" class="lb" data-l="Random Forest">0,44</td><td role="cell" class="lb" data-l="SVM">0,43</td><td role="cell" class="lb" data-l="U-Net">0,29</td></tr>
+<tr role="row"><th role="rowheader" scope="row">woda</th><td role="cell" class="lb" data-l="Punkty">7</td><td role="cell" class="lb" data-l="Random Forest">0,83</td><td role="cell" class="lb" data-l="SVM">0,92</td><td role="cell" class="lb" data-l="U-Net">0,92</td></tr>
+<tr role="row"><th role="rowheader" scope="row">gleba</th><td role="cell" class="lb" data-l="Punkty">41</td><td role="cell" class="lb" data-l="Random Forest">0,58</td><td role="cell" class="lb" data-l="SVM">0,53</td><td role="cell" class="lb" data-l="U-Net">0,51</td></tr>
+<tr role="row"><th role="rowheader" scope="row">droga</th><td role="cell" class="lb" data-l="Punkty">7</td><td role="cell" class="lb" data-l="Random Forest">0,33</td><td role="cell" class="lb" data-l="SVM">0,16</td><td role="cell" class="lb" data-l="U-Net">0,14</td></tr>
+<tr role="row"><th role="rowheader" scope="row">teren zabudowany</th><td role="cell" class="lb" data-l="Punkty">17</td><td role="cell" class="lb" data-l="Random Forest">0,63</td><td role="cell" class="lb" data-l="SVM">0,63</td><td role="cell" class="lb" data-l="U-Net">0,29</td></tr>
+</tbody></table></div>
+<h3>Ten sam fragment w trzech metodach</h3>
+<p>Mapa pokazuje błędy, których nie widać w tabeli. SVM uznał większość jeziora w prawym górnym rogu za trawę, mimo że w punktach kontrolnych wody miał wysoki wynik. Random Forest rozpoznał to jezioro, ale dwa mniejsze i ciemniejsze zaliczył do drzew. U-Net tworzy bardziej zwarte obszary, a jednocześnie wyraźnie zawyża powierzchnię drzew.</p>
+<div class="duo">
+<figure class="mapa">
+  <a href="../../assets/img/enmap-kadr-rgb-1440.webp" data-powieksz><img src="../../assets/img/enmap-kadr-rgb-720.webp" srcset="../../assets/img/enmap-kadr-rgb-720.webp 720w, ../../assets/img/enmap-kadr-rgb-1440.webp 1440w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1440" height="1080" alt="Fragment zobrazowania w barwach naturalnych: jeziora, pola, zabudowa i tereny pogórnicze" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Barwy naturalne, kanały 45, 25 i 13. Różowe poligony to próbki treningowe, punkty służyły do kontroli. Dane: EnMAP © DLR.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/enmap-kadr-rf-1440.webp" data-powieksz><img src="../../assets/img/enmap-kadr-rf-720.webp" srcset="../../assets/img/enmap-kadr-rf-720.webp 720w, ../../assets/img/enmap-kadr-rf-1440.webp 1440w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1440" height="1080" alt="Ten sam fragment po klasyfikacji Random Forest" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Random Forest.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/enmap-kadr-svm-1440.webp" data-powieksz><img src="../../assets/img/enmap-kadr-svm-720.webp" srcset="../../assets/img/enmap-kadr-svm-720.webp 720w, ../../assets/img/enmap-kadr-svm-1440.webp 1440w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1440" height="1080" alt="Ten sam fragment po klasyfikacji SVM, duże jezioro w większości oznaczone jako trawa" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>SVM.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/enmap-kadr-unet-1440.webp" data-powieksz><img src="../../assets/img/enmap-kadr-unet-720.webp" srcset="../../assets/img/enmap-kadr-unet-720.webp 720w, ../../assets/img/enmap-kadr-unet-1440.webp 1440w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1440" height="1080" alt="Ten sam fragment po klasyfikacji U-Net, zwarte obszary i dużo drzew" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>U-Net.</figcaption>
+</figure>
+</div>
+<div class="legenda">
+  <p>Kolory na mapach klasyfikacji</p>
+  <ul><li><i style="background:#267300"></i><span>drzewa</span></li><li><i style="background:#4cff00"></i><span>trawa</span></li><li><i style="background:#0070ff"></i><span>woda</span></li><li><i style="background:#895a44"></i><span>gleba</span></li><li><i style="background:#000"></i><span>droga</span></li><li><i style="background:#e69800"></i><span>teren zabudowany</span></li></ul>
+</div>
+</section>
+<section id="ograniczenia">
+<h2>Ograniczenia</h2>
+<ul>
+<li>Wynik około 50% to za mało, żeby używać tych map bez poprawek.</li>
+<li>Woda i drogi mają tylko po 7 punktów kontrolnych. Jeden punkt mocno zmienia ich wynik.</li>
+<li>Klasy punktów odczytałem z mapy bazowej, która może pochodzić z innego terminu niż zobrazowanie. Na polach może to zawyżać liczbę pomyłek między trawą i glebą.</li>
+<li>Przy 157 punktach różnica między metodami wynosi od 5 do 11 punktów, więc kolejność może się zmienić na innej próbie.</li>
+</ul>
+<p>Następny krok to więcej próbek dróg, wody i trawy oraz punkty kontrolne sprawdzone na zdjęciach z tego samego okresu.</p>
+</section>
+</div>
+</div>
+<section class="kontakt" id="kontakt">
+  <div><h2>Podobna analiza zdjęć satelitarnych</h2>
+  <p>Proszę opisać, jakiego obszaru dotyczy analiza i co trzeba na nim rozpoznać.</p></div>
+  <p class="adres"><a href="mailto:adrian.barbasiewicz@icloud.com">adrian.barbasiewicz@icloud.com</a></p>
+</section>
+<nav class="dalej" aria-label="Inne projekty"><a href="../../index.html#projekty">Wszystkie projekty</a><a href="../luka-placowa/index.html">Następny projekt: luka płacowa w powiatach</a></nav>
+</main>
+<footer class="dol">
+  <p class="arkusz">Adrian Barbasiewicz, 2026. Źródła danych i podkładów podano przy mapach.</p>
+</footer>
+</body>
+</html>

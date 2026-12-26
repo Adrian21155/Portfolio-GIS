@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GIS Data Analyst | Adrian Barbasiewicz</title>
-<meta name="description" content="Portfolio GIS: analiza zabudowy gminy, model terenu z danych LiDAR, klasyfikacja chmur punktów, dostępność przystanków i interpolacja PM10.">
+<meta name="description" content="Portfolio GIS: analiza zabudowy gminy, model terenu z danych LiDAR, klasyfikacja chmur punktów i danych satelitarnych, dostępność przystanków i interpolacja PM10.">
 <link rel="canonical" href="https://adrian21155.github.io/Portfolio-GIS/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="GIS Data Analyst | Adrian Barbasiewicz">
-<meta property="og:description" content="Portfolio GIS: analiza zabudowy gminy, model terenu z danych LiDAR, klasyfikacja chmur punktów, dostępność przystanków i interpolacja PM10.">
+<meta property="og:description" content="Portfolio GIS: analiza zabudowy gminy, model terenu z danych LiDAR, klasyfikacja chmur punktów i danych satelitarnych, dostępność przystanków i interpolacja PM10.">
 <meta property="og:url" content="https://adrian21155.github.io/Portfolio-GIS/">
 <meta property="og:image" content="https://adrian21155.github.io/Portfolio-GIS/assets/img/og-katy.jpg">
 <meta property="og:image:width" content="1200">
@@ -122,6 +122,48 @@
 
 <article class="projekt">
   <div class="temat">
+    <h2><a href="projekty/klasyfikacja-enmap/index.html">Pokrycie terenu z danych satelitarnych EnMAP</a></h2>
+    <p class="pytanie">Która z trzech metod najlepiej rozpoznaje pokrycie terenu na zobrazowaniu hiperspektralnym?</p>
+  </div>
+  <figure class="obraz">
+    <a href="projekty/klasyfikacja-enmap/index.html"><img src="assets/img/enmap-random-forest-1000.webp" srcset="assets/img/enmap-random-forest-1000.webp 1000w, assets/img/enmap-random-forest-1600.webp 1600w, assets/img/enmap-random-forest-2600.webp 2600w" sizes="(min-width: 60rem) 49rem, 92vw" width="2600" height="1847" alt="Mapa pokrycia terenu w okolicach Lipska z klasyfikacji Random Forest, sześć klas" loading="lazy"></a>
+    <a class="powieksz" href="assets/img/enmap-random-forest-2600.webp" data-powieksz><span>Powiększ mapę i legendę</span></a>
+    <div class="legenda">
+      <p>Klasy pokrycia terenu</p>
+      <ul><li><i style="background:#267300"></i><span>drzewa</span></li><li><i style="background:#4cff00"></i><span>trawa</span></li><li><i style="background:#0070ff"></i><span>woda</span></li><li><i style="background:#895a44"></i><span>gleba</span></li><li><i style="background:#000"></i><span>droga</span></li><li><i style="background:#e69800"></i><span>teren zabudowany</span></li></ul>
+    </div>
+    <figcaption>Okolice Lipska, zobrazowanie z 25 września 2023 r., klasyfikacja Random Forest w ArcGIS Pro. Dane: EnMAP © DLR. Podkład: Esri, CGIAR, USGS.</figcaption>
+  </figure>
+  <div class="odpowiedz">
+    <p class="liczba">55,4% <small>dokładność ogólna Random Forest, najwyższa z trzech metod</small></p>
+    <p>Porównałem Random Forest, SVM i sieć U-Net na 157 punktach kontrolnych. Każda metoda najczęściej myliła trawę z odsłoniętą glebą. Na mapach widać też błędy, których nie pokazują same wskaźniki.</p>
+    <p><a href="projekty/klasyfikacja-enmap/index.html">Zobacz porównanie metod</a></p>
+  </div>
+</article>
+
+<article class="projekt">
+  <div class="temat">
+    <h2><a href="projekty/luka-placowa/index.html">Luka płacowa w powiatach</a></h2>
+    <p class="pytanie">O ile procent niższe od zarobków mężczyzn są zarobki kobiet w dziewięciu powiatach?</p>
+  </div>
+  <figure class="obraz">
+    <a href="projekty/luka-placowa/index.html"><img src="assets/img/luka-mapa-1000.webp" srcset="assets/img/luka-mapa-1000.webp 1000w, assets/img/luka-mapa-1600.webp 1600w, assets/img/luka-mapa-2600.webp 2600w" sizes="(min-width: 60rem) 49rem, 92vw" width="2600" height="1975" alt="Trzy mapy powiatów na Dolnym Śląsku, w Małopolsce i na Mazowszu z luką płacową od 0,7% w powiecie siedleckim do 16,1% w oświęcimskim" loading="lazy"></a>
+    <a class="powieksz" href="assets/img/luka-mapa-2600.webp" data-powieksz><span>Powiększ mapę</span></a>
+    <div class="legenda">
+      <p>Średnia luka płacowa</p>
+      <ul><li><i style="background:#d9eaea"></i><span>poniżej 5%</span></li><li><i style="background:#93c1c4"></i><span>5–10%</span></li><li><i style="background:#4a9099"></i><span>10–15%</span></li><li><i style="background:#0b4f58"></i><span>15–20%</span></li></ul>
+    </div>
+    <figcaption>Średnia z okresu od września 2024 do czerwca 2025. Dane: GUS. Granice: PRG (GUGiK), GIS Support.</figcaption>
+  </figure>
+  <div class="odpowiedz">
+    <p class="liczba">Od 0,7% do 16,1% <small>średnia luka płacowa w badanych powiatach</small></p>
+    <p>Zaprojektowałem bazę PostGIS, która łączy granice powiatów z miesięcznymi danymi GUS o zarobkach kobiet i mężczyzn. Wyniki policzyłem w SQL i Pythonie, a mapę przygotowałem w QGIS.</p>
+    <p><a href="projekty/luka-placowa/index.html">Zobacz projekt bazy i wyniki</a></p>
+  </div>
+</article>
+
+<article class="projekt">
+  <div class="temat">
     <h2>Stężenia PM10 w Polsce: porównanie metod interpolacji</h2>
     <p class="pytanie">Która metoda najlepiej odtwarza stężenia zmierzone na stacjach?</p>
   </div>
@@ -173,8 +215,8 @@
       <div><dt>GIS i kartografia</dt><dd>QGIS, ArcGIS Pro, ArcGIS Online, Field Maps, Experience Builder, mapy tematyczne</dd></div>
       <div><dt>Analizy przestrzenne</dt><dd>analizy wielokryterialne (MCDA), interpolacja IDW, RBFF i kriging, geostatystyka</dd></div>
       <div><dt>LiDAR i modele 3D</dt><dd>CloudCompare, klasyfikacja CANUPO, modele TIN i GRID, nachylenie, ekspozycja, profile, Cut and Fill</dd></div>
-      <div><dt>Teledetekcja</dt><dd>zobrazowania Sentinel-2 i Landsat, wskaźniki spektralne (NDVI, NDBI), temperatura powierzchni terenu, klasyfikacja nadzorowana (Random Forest, SVM)</dd></div>
-      <div><dt>Bazy danych i automatyzacja</dt><dd>SQLite/SpatiaLite, podstawy SQL i Pythona, API, Docker i GitHub Actions na poziomie projektu grupowego. Skrypty usprawniające analizy przygotowuję z pomocą narzędzi AI.</dd></div>
+      <div><dt>Teledetekcja</dt><dd>zobrazowania Sentinel-2, Landsat i EnMAP, wskaźniki spektralne (NDVI, NDBI), temperatura powierzchni terenu, klasyfikacja nadzorowana (Random Forest, SVM, U-Net)</dd></div>
+      <div><dt>Bazy danych i automatyzacja</dt><dd>PostgreSQL/PostGIS, SQLite/SpatiaLite, podstawy SQL i Pythona, API, Docker i GitHub Actions na poziomie projektu grupowego. Skrypty usprawniające analizy przygotowuję z pomocą narzędzi AI.</dd></div>
     </dl>
   </div>
 </section>
