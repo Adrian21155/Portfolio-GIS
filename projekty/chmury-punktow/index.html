@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasyfikacja chmur punktów w CloudCompare | Adrian Barbasiewicz</title>
+<meta name="description" content="Czyszczenie, łączenie i klasyfikacja CANUPO chmur punktów z wnętrza budynku. Porównanie par ściana i barierka oraz ławka i podłoga.">
+<link rel="canonical" href="https://adrian21155.github.io/Portfolio-GIS/projekty/chmury-punktow/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Klasyfikacja chmur punktów w CloudCompare | Adrian Barbasiewicz">
+<meta property="og:description" content="Czyszczenie, łączenie i klasyfikacja CANUPO chmur punktów z wnętrza budynku. Porównanie par ściana i barierka oraz ławka i podłoga.">
+<meta property="og:url" content="https://adrian21155.github.io/Portfolio-GIS/projekty/chmury-punktow/">
+<meta property="og:image" content="https://adrian21155.github.io/Portfolio-GIS/assets/img/og.jpg">
+<meta property="og:image:alt" content="Model 3D wyrobiska Czernica III">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script defer src="../../assets/js/strona.js"></script>
+</head>
+<body>
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+<header class="gora">
+  <nav class="arkusz" aria-label="Główna">
+    <a class="podpis" href="../../index.html">Adrian Barbasiewicz</a>
+    <ul>
+      <li><a href="../../index.html#projekty">Projekty</a></li>
+      <li><a href="../../index.html#o-mnie">O mnie</a></li>
+      <li><a href="../../index.html#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="tresc" class="arkusz">
+<div class="tytul">
+  <h1>Klasyfikacja chmur punktów w CloudCompare</h1>
+  <p class="pytanie">Które obiekty da się rozdzielić na podstawie samej geometrii?</p>
+  <p class="meta">Skaning laserowy wnętrza budynku. CloudCompare, CANUPO, 2025. Projekt samodzielny, wykonany na studiach.</p>
+</div>
+<div class="waska"><figure class="mapa">
+  <a href="../../assets/img/chmury-zlaczone-pietra-1028.webp" data-powieksz><img src="../../assets/img/chmury-zlaczone-pietra-700.webp" srcset="../../assets/img/chmury-zlaczone-pietra-700.webp 700w, ../../assets/img/chmury-zlaczone-pietra-1028.webp 1028w" sizes="(min-width: 60rem) 56rem, 92vw" width="1028" height="739" alt="Chmura punktów całego budynku na wprost: dwa piętra ze ścianami, oknami i drzwiami" fetchpriority="high"><span>Powiększ</span></a>
+  <figcaption>Piętra II i III budynku po oczyszczeniu i połączeniu skanów, widok na wprost.</figcaption>
+</figure></div>
+<div class="wniosek">
+  <p class="liczba">Decyduje kształt</p>
+  <p>CANUPO rozpoznaje klasy po lokalnej geometrii. Cienkie pręty i płaska ściana różnią się wyraźnie. Między ławką i podłogą granica okazała się zbyt ogólna, więc część podłogi została uznana za ławkę.</p>
+</div>
+<div class="tresc">
+<nav class="spis" aria-label="Na tej stronie"><ul><li><a href="#problem">Problem</a></li><li><a href="#dane">Dane</a></li><li><a href="#metoda">Metoda</a></li><li><a href="#wynik">Wynik</a></li><li><a href="#ograniczenia">Ograniczenia</a></li><li><a href="#prezentacja">Prezentacja</a></li></ul></nav>
+<div class="sekcje">
+<section id="problem">
+<h2>Problem</h2>
+<p>Chmura punktów ze skanera nie mówi, czym jest dany punkt. Chciałem sprawdzić, czy da się automatycznie oznaczyć elementy wnętrza bez koloru i intensywności, wyłącznie na podstawie kształtu ich otoczenia.</p>
+<p>Wybrałem dwie pary klas: jedną o wyraźnie różnej geometrii i jedną trudniejszą.</p>
+</section>
+<section id="dane">
+<h2>Dane</h2>
+<p>Sześć chmur punktów z dwóch pięter budynku, po trzy stanowiska na piętro.</p>
+<p class="skrot">Po przycięciu i oczyszczeniu pozostało 66,5 mln z 84,7 mln punktów (78,5%).</p>
+<div class="tabela stos"><table role="table">
+<caption>Liczba punktów na kolejnych etapach</caption>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Piętro i stanowisko</th><th role="columnheader" scope="col" class="lb">Przed edycją</th><th role="columnheader" scope="col" class="lb">Po przycięciu</th><th role="columnheader" scope="col" class="lb">Po czyszczeniu</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">II, stanowisko 1</th><td role="cell" class="lb" data-l="Przed edycją">9&nbsp;554&nbsp;883</td><td role="cell" class="lb" data-l="Po przycięciu">8&nbsp;244&nbsp;662</td><td role="cell" class="lb" data-l="Po czyszczeniu">7&nbsp;982&nbsp;125</td></tr>
+<tr role="row"><th role="rowheader" scope="row">II, stanowisko 2</th><td role="cell" class="lb" data-l="Przed edycją">8&nbsp;712&nbsp;217</td><td role="cell" class="lb" data-l="Po przycięciu">6&nbsp;922&nbsp;808</td><td role="cell" class="lb" data-l="Po czyszczeniu">6&nbsp;710&nbsp;543</td></tr>
+<tr role="row"><th role="rowheader" scope="row">II, stanowisko 3</th><td role="cell" class="lb" data-l="Przed edycją">9&nbsp;816&nbsp;515</td><td role="cell" class="lb" data-l="Po przycięciu">7&nbsp;442&nbsp;413</td><td role="cell" class="lb" data-l="Po czyszczeniu">7&nbsp;130&nbsp;847</td></tr>
+<tr role="row"><th role="rowheader" scope="row">III, stanowisko 1</th><td role="cell" class="lb" data-l="Przed edycją">38&nbsp;116&nbsp;918</td><td role="cell" class="lb" data-l="Po przycięciu">34&nbsp;213&nbsp;700</td><td role="cell" class="lb" data-l="Po czyszczeniu">33&nbsp;582&nbsp;761</td></tr>
+<tr role="row"><th role="rowheader" scope="row">III, stanowisko 2</th><td role="cell" class="lb" data-l="Przed edycją">9&nbsp;087&nbsp;193</td><td role="cell" class="lb" data-l="Po przycięciu">6&nbsp;087&nbsp;084</td><td role="cell" class="lb" data-l="Po czyszczeniu">5&nbsp;761&nbsp;432</td></tr>
+<tr role="row"><th role="rowheader" scope="row">III, stanowisko 3</th><td role="cell" class="lb" data-l="Przed edycją">9&nbsp;456&nbsp;557</td><td role="cell" class="lb" data-l="Po przycięciu">5&nbsp;693&nbsp;171</td><td role="cell" class="lb" data-l="Po czyszczeniu">5&nbsp;370&nbsp;916</td></tr>
+<tr role="row" class="suma"><th role="rowheader" scope="row">Razem</th><td role="cell" class="lb" data-l="Przed edycją">84&nbsp;744&nbsp;283</td><td role="cell" class="lb" data-l="Po przycięciu">68&nbsp;603&nbsp;838</td><td role="cell" class="lb" data-l="Po czyszczeniu">66&nbsp;538&nbsp;624</td></tr>
+</tbody></table></div>
+</section>
+<section id="metoda">
+<h2>Metoda</h2>
+<h3>Czyszczenie i filtracja</h3>
+<p>Przyciąłem chmury do budynku i usunąłem odbicia oraz pojedyncze punkty. Potem porównałem dwa ustawienia filtra SOR, który odrzuca punkty zbyt oddalone od sąsiadów.</p>
+<div class="duo">
+<figure class="mapa">
+  <a href="../../assets/img/chmury-sor-1-1248.webp" data-powieksz><img src="../../assets/img/chmury-sor-1-700.webp" srcset="../../assets/img/chmury-sor-1-700.webp 700w, ../../assets/img/chmury-sor-1-1248.webp 1248w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1248" height="760" alt="Chmura punktów po ostrzejszym filtrze SOR" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>20 sąsiadów, próg 1,5: mocniejsze czyszczenie.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/chmury-sor-2-1255.webp" data-powieksz><img src="../../assets/img/chmury-sor-2-700.webp" srcset="../../assets/img/chmury-sor-2-700.webp 700w, ../../assets/img/chmury-sor-2-1255.webp 1255w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1255" height="731" alt="Chmura punktów po łagodniejszym filtrze SOR" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>15 sąsiadów, próg 2: więcej zachowanych punktów, ale też drobne zakłócenia.</figcaption>
+</figure>
+</div>
+<h3>Łączenie skanów</h3>
+<p>Stanowiska połączyłem narzędziem Align na podstawie wskazanych punktów wspólnych. Przy łączeniu obu pięter błąd RMS wyniósł 0,083 w jednostkach chmury. Połączony budynek widać na początku strony.</p>
+<h3>Uczenie klasyfikatora</h3>
+<p>Dla każdej klasy wyciąłem próbki narzędziem Segment. Dla ławki i podłogi były to po cztery fragmenty. CANUPO analizował otoczenie punktów w dziesięciu skalach, od 1 do 0,1.</p>
+<figure class="mapa">
+  <a href="../../assets/img/chmury-canupo-trening-1638.webp" data-powieksz><img src="../../assets/img/chmury-canupo-trening-700.webp" srcset="../../assets/img/chmury-canupo-trening-700.webp 700w, ../../assets/img/chmury-canupo-trening-1638.webp 1638w" sizes="(min-width: 68rem) 62rem, 92vw" width="1638" height="971" alt="Próbki treningowe ławki i podłogi oraz okno CANUPO z granicą między klasami" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Próbki treningowe i granica między klasami. Na wykresie podłoga jest niebieska, ławka czerwona.</figcaption>
+</figure>
+</section>
+<section id="wynik">
+<h2>Wynik</h2>
+<h3>Ściana i barierka: 627 429 punktów</h3>
+<p>Pręty barierki zostały wyraźnie oddzielone od ścian. Pomogła różnica w grubości, gęstości punktów i złożoności kształtu.</p>
+<div class="duo">
+<figure class="mapa">
+  <a href="../../assets/img/chmury-sciana-barierka-przed-1221.webp" data-powieksz><img src="../../assets/img/chmury-sciana-barierka-przed-700.webp" srcset="../../assets/img/chmury-sciana-barierka-przed-700.webp 700w, ../../assets/img/chmury-sciana-barierka-przed-1221.webp 1221w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1221" height="527" alt="Chmura punktów barierki i ścian przed klasyfikacją" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Przed klasyfikacją.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/chmury-sciana-barierka-canupo-1082.webp" data-powieksz><img src="../../assets/img/chmury-sciana-barierka-canupo-700.webp" srcset="../../assets/img/chmury-sciana-barierka-canupo-700.webp 700w, ../../assets/img/chmury-sciana-barierka-canupo-1082.webp 1082w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1082" height="602" alt="Barierka oznaczona na czerwono, ściany na niebiesko" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Po klasyfikacji.</figcaption>
+</figure>
+</div>
+<h3>Ławka i podłoga: 700 000 punktów</h3>
+<p>Ogólny kształt ławek jest rozpoznany, ale na płaskiej podłodze widać czerwone plamy błędnie przypisanych punktów.</p>
+<div class="duo">
+<figure class="mapa">
+  <a href="../../assets/img/chmury-lawka-podloga-przed-1501.webp" data-powieksz><img src="../../assets/img/chmury-lawka-podloga-przed-700.webp" srcset="../../assets/img/chmury-lawka-podloga-przed-700.webp 700w, ../../assets/img/chmury-lawka-podloga-przed-1501.webp 1501w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1501" height="732" alt="Chmura punktów okrągłych ławek i podłogi przed klasyfikacją" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Przed klasyfikacją.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/chmury-lawka-podloga-canupo-1357.webp" data-powieksz><img src="../../assets/img/chmury-lawka-podloga-canupo-700.webp" srcset="../../assets/img/chmury-lawka-podloga-canupo-700.webp 700w, ../../assets/img/chmury-lawka-podloga-canupo-1357.webp 1357w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1357" height="766" alt="Ławki na czerwono, podłoga na niebiesko z czerwonymi błędami" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Po klasyfikacji.</figcaption>
+</figure>
+</div>
+</section>
+<section id="ograniczenia">
+<h2>Ograniczenia</h2>
+<ul>
+<li>Wynik oceniłem wzrokowo. Bez ręcznie oznaczonej chmury kontrolnej nie podaję procentu poprawnie sklasyfikowanych punktów.</li>
+<li>Na słabszy wynik ławki mogły wpłynąć mała liczba próbek i duże zróżnicowanie kształtów w tej klasie.</li>
+<li>Mocniejszy filtr SOR usuwa szum, ale może też usunąć cienkie elementy.</li>
+</ul>
+<p>Następny krok to więcej próbek ławki i macierz błędów policzona na osobnym, ręcznie oznaczonym fragmencie.</p>
+</section>
+<section class="prezentacja" id="prezentacja">
+  <h2>Prezentacja</h2>
+  <p>Skrót projektu na pięciu slajdach: wynik, czyszczenie, uczenie i porównanie obu par klas.</p>
+  <div class="akcje">
+    <button type="button" class="przycisk tylko-js" data-pdf="../../assets/docs/chmury-punktow.pdf" data-tytul="Prezentacja projektu">Pokaż na stronie</button>
+    <a class="przycisk lekki" href="../../assets/docs/chmury-punktow.pdf" target="_blank" rel="noopener">Otwórz w nowej karcie</a>
+    <a class="przycisk lekki" href="../../assets/docs/chmury-punktow.pdf" download>Pobierz PDF</a>
+  </div>
+</section>
+</div>
+</div>
+<nav class="dalej" aria-label="Inne projekty"><a href="../../index.html#projekty">Wszystkie projekty</a><a href="../katy-wroclawskie/index.html">Następny projekt: Kąty Wrocławskie</a></nav>
+</main>
+<footer class="dol">
+  <p class="arkusz">Adrian Barbasiewicz, 2026. Źródła danych i podkładów podano przy mapach.</p>
+</footer>
+</body>
+</html>

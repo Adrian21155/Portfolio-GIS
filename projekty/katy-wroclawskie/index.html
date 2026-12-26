@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kąty Wrocławskie: zabudowa w 35 obrębach | Adrian Barbasiewicz</title>
+<meta name="description" content="Porównanie zabudowy 35 obrębów gminy Kąty Wrocławskie: wskaźniki na mieszkańca, mapy w QGIS i zestawienia w Pythonie.">
+<link rel="canonical" href="https://adrian21155.github.io/Portfolio-GIS/projekty/katy-wroclawskie/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Kąty Wrocławskie: zabudowa w 35 obrębach | Adrian Barbasiewicz">
+<meta property="og:description" content="Porównanie zabudowy 35 obrębów gminy Kąty Wrocławskie: wskaźniki na mieszkańca, mapy w QGIS i zestawienia w Pythonie.">
+<meta property="og:url" content="https://adrian21155.github.io/Portfolio-GIS/projekty/katy-wroclawskie/">
+<meta property="og:image" content="https://adrian21155.github.io/Portfolio-GIS/assets/img/og-katy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa powierzchni zabudowy na mieszkańca w gminie Kąty Wrocławskie">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f8f6">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script defer src="../../assets/js/strona.js"></script>
+</head>
+<body>
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+<header class="gora">
+  <nav class="arkusz" aria-label="Główna">
+    <a class="podpis" href="../../index.html">Adrian Barbasiewicz</a>
+    <ul>
+      <li><a href="../../index.html#projekty">Projekty</a></li>
+      <li><a href="../../index.html#o-mnie">O mnie</a></li>
+      <li><a href="../../index.html#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="tresc" class="arkusz">
+<div class="tytul">
+  <h1>Kąty Wrocławskie: zabudowa w 35 obrębach</h1>
+  <p class="pytanie">Jak porównać zabudowę miejscowości, które różnią się powierzchnią i liczbą mieszkańców?</p>
+  <p class="meta">Gmina Kąty Wrocławskie, dane z 2025 r. QGIS, Python. Projekt samodzielny, wykonany na praktykach w Urzędzie Miasta i Gminy.</p>
+</div>
+<figure class="mapa">
+  <a href="../../assets/img/katy-na-mieszkanca-2600.webp" data-powieksz><img src="../../assets/img/katy-na-mieszkanca-1000.webp" srcset="../../assets/img/katy-na-mieszkanca-1000.webp 1000w, ../../assets/img/katy-na-mieszkanca-2600.webp 2600w" sizes="(min-width: 84rem) 77rem, 92vw" width="2600" height="2364" alt="Mapa powierzchni zabudowy wszystkich budynków na mieszkańca w 35 obrębach, z legendą w pięciu klasach" fetchpriority="high"><span>Powiększ mapę i legendę</span></a>
+  <div class="legenda">
+    <p>Powierzchnia zabudowy na mieszkańca</p>
+    <ul><li><i style="background:#fffdcc"></i><span>do 75 m²/os. <small>bardzo niska</small></span></li><li><i style="background:#c9e5b7"></i><span>75–100 m²/os. <small>niska</small></span></li><li><i style="background:#7dccb8"></i><span>100–130 m²/os. <small>umiarkowana</small></span></li><li><i style="background:#42b6c5"></i><span>130–170 m²/os. <small>wysoka</small></span></li><li><i style="background:#225fa6"></i><span>powyżej 170 m²/os. <small>bardzo wysoka</small></span></li></ul>
+  </div>
+  <figcaption>Powierzchnia zabudowy wszystkich budynków na mieszkańca. Źródło: EGiB i dane ludnościowe gminy, stan na 2025 r. Opracowanie: GP – Kąty Wrocławskie.</figcaption>
+</figure>
+<div class="wniosek">
+  <p class="liczba">131 m² na osobę <small>średnio w całej gminie</small></p>
+  <p>Za średnią kryją się skrajnie różne miejscowości: od 50,6 m² w mieszkaniowym Smolcu do 2250,5 m² w Nowej Wsi Wrocławskiej, gdzie 88,8% zabudowy to obiekty przemysłowe, magazynowe i handlowo-usługowe.</p>
+</div>
+<div class="tresc">
+<nav class="spis" aria-label="Na tej stronie"><ul><li><a href="#problem">Problem</a></li><li><a href="#dane">Dane</a></li><li><a href="#metoda">Metoda</a></li><li><a href="#wynik">Wynik</a></li><li><a href="#ograniczenia">Ograniczenia</a></li><li><a href="#prezentacja">Prezentacja</a></li></ul></nav>
+<div class="sekcje">
+<section id="problem">
+<h2>Problem</h2>
+<p>Duża miejscowość ma więcej budynków niż mała, więc sama ich liczba niewiele mówi o charakterze zabudowy. Potrzebne były wskaźniki, które uwzględniają powierzchnię obrębu i liczbę mieszkańców.</p>
+</section>
+<section id="dane">
+<h2>Dane</h2>
+<ul>
+<li>Budynki i granice 35 obrębów z ewidencji gruntów i budynków (EGiB), stan na 2025&nbsp;r.</li>
+<li>Liczba mieszkańców obrębów w 2015 i 2025 r. z danych gminy.</li>
+</ul>
+</section>
+<section id="metoda">
+<h2>Metoda</h2>
+<ol>
+<li>W QGIS przypisałem budynki do obrębów na podstawie położenia. Wszystkie powierzchnie liczyłem w jednym układzie współrzędnych.</li>
+<li>Dla każdego obrębu zsumowałem liczbę i powierzchnię rzutów budynków, także w podziale na funkcje.</li>
+<li>Policzyłem wskaźniki: powierzchnię na mieszkańca, udział w powierzchni obrębu i średnią wielkość budynku.</li>
+<li>Tabele atrybutów z QGIS przetworzyłem skryptem w Pythonie (pandas, openpyxl). Skrypt tworzy podsumowanie, rankingi i słownik wskaźników oraz sprawdza, czy każda tabela ma 35 obrębów z unikalnymi kodami.</li>
+</ol>
+<p>Najważniejsza decyzja dotyczyła średniej dla gminy. Skrypt dzieli sumę powierzchni przez sumę mieszkańców, zamiast uśredniać gotowe wskaźniki obrębów:</p>
+<pre tabindex="0" aria-label="Fragment kodu w Pythonie"><code>lambda d: safe_ratio(d["pow_m2_sum"].sum(), d["ludnosc_2025"].sum())</code></pre>
+<p>W ten sposób gmina ma 131 m² na mieszkańca. Zwykła średnia z obrębów dałaby 177 m², bo mocno podnosi ją jedna miejscowość z 292 mieszkańcami i dużymi halami. Mediana obrębów to 110,7 m².</p>
+</section>
+<section id="wynik">
+<h2>Wynik</h2>
+<div class="tabela"><table>
+<caption>Powierzchnia rzutów wszystkich budynków na mieszkańca, 2025</caption>
+<thead><tr><th scope="col">Najwyższe wartości</th><th scope="col" class="lb">m²/os.</th><th scope="col">Najniższe wartości</th><th scope="col" class="lb">m²/os.</th></tr></thead>
+<tbody>
+<tr><td>Nowa Wieś Wrocławska</td><td class="lb">2250,5</td><td>Smolec</td><td class="lb">50,6</td></tr>
+<tr><td>Pietrzykowice-Rybnica</td><td class="lb">448,6</td><td>Krzeptów</td><td class="lb">62,6</td></tr>
+<tr><td>Górzyce</td><td class="lb">161,2</td><td>Samotwór</td><td class="lb">63,7</td></tr>
+</tbody></table></div>
+<p>Pozostałe mapy pokazują, skąd biorą się skrajne wartości. W Nowej Wsi Wrocławskiej budynki zajmują 17,35% obrębu, a przeciętny budynek ma 1997,4 m². W całej gminie to 1,95% i 240,8 m².</p>
+<figure class="mapa">
+  <a href="../../assets/img/katy-udzial-zabudowy-2600.webp" data-powieksz><img src="../../assets/img/katy-udzial-zabudowy-1000.webp" srcset="../../assets/img/katy-udzial-zabudowy-1000.webp 1000w, ../../assets/img/katy-udzial-zabudowy-2600.webp 2600w" sizes="(min-width: 68rem) 62rem, 92vw" width="2600" height="2364" alt="Mapa udziału powierzchni zabudowy w powierzchni obrębów" loading="lazy"><span>Powiększ mapę i legendę</span></a>
+  <div class="legenda">
+    <p>Udział zabudowy w powierzchni obrębu</p>
+    <ul><li><i style="background:#f9fbfc"></i><span>do 0,5% <small>bardzo niski</small></span></li><li><i style="background:#d2e4f5"></i><span>0,5–1% <small>niski</small></span></li><li><i style="background:#9ac7e1"></i><span>1–2% <small>umiarkowany</small></span></li><li><i style="background:#529ccc"></i><span>2–5% <small>wysoki</small></span></li><li><i style="background:#1b6db1"></i><span>5–10% <small>bardzo wysoki</small></span></li><li><i style="background:#063070"></i><span>powyżej 10% <small>koncentracja zabudowy</small></span></li></ul>
+  </div>
+  <figcaption>Udział powierzchni wszystkich budynków w powierzchni obrębu. Źródło: EGiB, stan na 2025 r. Opracowanie: GP – Kąty Wrocławskie.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/katy-srednia-budynku-2600.webp" data-powieksz><img src="../../assets/img/katy-srednia-budynku-1000.webp" srcset="../../assets/img/katy-srednia-budynku-1000.webp 1000w, ../../assets/img/katy-srednia-budynku-2600.webp 2600w" sizes="(min-width: 68rem) 62rem, 92vw" width="2600" height="2364" alt="Mapa średniej powierzchni zabudowy budynku w obrębach" loading="lazy"><span>Powiększ mapę i legendę</span></a>
+  <div class="legenda">
+    <p>Średnia powierzchnia rzutu budynku</p>
+    <ul><li><i style="background:#fcfddf"></i><span>do 120 m² <small>przewaga małych budynków</small></span></li><li><i style="background:#fadfa4"></i><span>powyżej 120 m² <small>umiarkowana</small></span></li><li><i style="background:#faa847"></i><span>powyżej 150 m² <small>duża</small></span></li><li><i style="background:#dd7632"></i><span>powyżej 250 m² <small>bardzo duża</small></span></li><li><i style="background:#a3532a"></i><span>powyżej 750 m² <small>dominacja obiektów wielkopowierzchniowych</small></span></li></ul>
+  </div>
+  <figcaption>Średnia powierzchnia rzutu budynku. Źródło: EGiB, stan na 2025 r. Opracowanie: GP – Kąty Wrocławskie.</figcaption>
+</figure>
+<figure class="mapa">
+  <a href="../../assets/img/katy-udzial-gospodarczej-2600.webp" data-powieksz><img src="../../assets/img/katy-udzial-gospodarczej-1000.webp" srcset="../../assets/img/katy-udzial-gospodarczej-1000.webp 1000w, ../../assets/img/katy-udzial-gospodarczej-2600.webp 2600w" sizes="(min-width: 68rem) 62rem, 92vw" width="2600" height="2364" alt="Mapa udziału budynków przemysłowych, magazynowych i handlowo-usługowych w zabudowie obrębów" loading="lazy"><span>Powiększ mapę i legendę</span></a>
+  <div class="legenda">
+    <p>Udział budynków przemysłowych, magazynowych i handlowo-usługowych</p>
+    <ul><li><i style="background:#fff"></i><span>brak</span></li><li><i style="background:#fad6d7"></i><span>powyżej 0% do 1%</span></li><li><i style="background:#fea7a7"></i><span>powyżej 1% do 5%</span></li><li><i style="background:#fd8081"></i><span>powyżej 5% do 20%</span></li><li><i style="background:#fc4e50"></i><span>powyżej 20% do 50%</span></li><li><i style="background:#ff2727"></i><span>powyżej 50% do 100%</span></li></ul>
+  </div>
+  <figcaption>Udział budynków przemysłowych, magazynowych i handlowo-usługowych w zabudowie ogółem. Źródło: EGiB, stan na 2025 r. Opracowanie: GP – Kąty Wrocławskie.</figcaption>
+</figure>
+</section>
+<section id="ograniczenia">
+<h2>Ograniczenia</h2>
+<ul>
+<li>Powierzchnia rzutu budynku to nie powierzchnia użytkowa. Wskaźnik nie uwzględnia liczby kondygnacji i nie opisuje warunków mieszkaniowych.</li>
+<li>W obrębach z małą liczbą mieszkańców wskaźnik na osobę jest bardzo wrażliwy na pojedyncze duże obiekty.</li>
+<li>Wartości dotyczą całych obrębów i nie pokazują, jak zabudowa rozkłada się w ich wnętrzu.</li>
+</ul>
+</section>
+<section class="prezentacja" id="prezentacja">
+  <h2>Prezentacja</h2>
+  <p>Skrót projektu na pięciu slajdach: wynik, dane, metoda, porównanie map i ograniczenia.</p>
+  <div class="akcje">
+    <button type="button" class="przycisk tylko-js" data-pdf="../../assets/docs/katy-wroclawskie.pdf" data-tytul="Prezentacja projektu">Pokaż na stronie</button>
+    <a class="przycisk lekki" href="../../assets/docs/katy-wroclawskie.pdf" target="_blank" rel="noopener">Otwórz w nowej karcie</a>
+    <a class="przycisk lekki" href="../../assets/docs/katy-wroclawskie.pdf" download>Pobierz PDF</a>
+  </div>
+</section>
+</div>
+</div>
+<section class="kontakt" id="kontakt">
+  <div><h2>Podobna analiza dla Państwa gminy</h2>
+  <p>Proszę opisać, które miejscowości chcą Państwo porównać i czego ma dotyczyć zestawienie.</p></div>
+  <p class="adres"><a href="mailto:adrian.barbasiewicz@icloud.com">adrian.barbasiewicz@icloud.com</a></p>
+</section>
+<nav class="dalej" aria-label="Inne projekty"><a href="../../index.html#projekty">Wszystkie projekty</a><a href="../czernica-iii/index.html">Następny projekt: Czernica III</a></nav>
+</main>
+<footer class="dol">
+  <p class="arkusz">Adrian Barbasiewicz, 2026. Źródła danych i podkładów podano przy mapach.</p>
+</footer>
+</body>
+</html>
