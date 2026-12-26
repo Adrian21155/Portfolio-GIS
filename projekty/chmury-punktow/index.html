@@ -79,11 +79,11 @@
 <p>Przyciąłem chmury do budynku i usunąłem odbicia oraz pojedyncze punkty. Potem porównałem dwa ustawienia filtra SOR, który odrzuca punkty zbyt oddalone od sąsiadów.</p>
 <div class="duo">
 <figure class="mapa">
-  <a href="../../assets/img/chmury-sor-1-1248.webp" data-powieksz><img src="../../assets/img/chmury-sor-1-700.webp" srcset="../../assets/img/chmury-sor-1-700.webp 700w, ../../assets/img/chmury-sor-1-1248.webp 1248w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1248" height="760" alt="Chmura punktów po ostrzejszym filtrze SOR" loading="lazy"><span>Powiększ</span></a>
+  <a href="../../assets/img/chmury-sor-1-1248.webp" data-powieksz><img src="../../assets/img/chmury-sor-1-700.webp" srcset="../../assets/img/chmury-sor-1-700.webp 700w, ../../assets/img/chmury-sor-1-1248.webp 1248w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1248" height="734" alt="Chmura punktów po ostrzejszym filtrze SOR" loading="lazy"><span>Powiększ</span></a>
   <figcaption>20 sąsiadów, próg 1,5: mocniejsze czyszczenie.</figcaption>
 </figure>
 <figure class="mapa">
-  <a href="../../assets/img/chmury-sor-2-1255.webp" data-powieksz><img src="../../assets/img/chmury-sor-2-700.webp" srcset="../../assets/img/chmury-sor-2-700.webp 700w, ../../assets/img/chmury-sor-2-1255.webp 1255w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1255" height="731" alt="Chmura punktów po łagodniejszym filtrze SOR" loading="lazy"><span>Powiększ</span></a>
+  <a href="../../assets/img/chmury-sor-2-1243.webp" data-powieksz><img src="../../assets/img/chmury-sor-2-700.webp" srcset="../../assets/img/chmury-sor-2-700.webp 700w, ../../assets/img/chmury-sor-2-1243.webp 1243w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1243" height="731" alt="Chmura punktów po łagodniejszym filtrze SOR" loading="lazy"><span>Powiększ</span></a>
   <figcaption>15 sąsiadów, próg 2: więcej zachowanych punktów, ale też drobne zakłócenia.</figcaption>
 </figure>
 </div>
@@ -91,10 +91,16 @@
 <p>Stanowiska połączyłem narzędziem Align na podstawie wskazanych punktów wspólnych. Przy łączeniu obu pięter błąd RMS wyniósł 0,083 w jednostkach chmury. Połączony budynek widać na początku strony.</p>
 <h3>Uczenie klasyfikatora</h3>
 <p>Dla każdej klasy wyciąłem próbki narzędziem Segment. Dla ławki i podłogi były to po cztery fragmenty. CANUPO analizował otoczenie punktów w dziesięciu skalach, od 1 do 0,1.</p>
+<div class="duo">
 <figure class="mapa">
-  <a href="../../assets/img/chmury-canupo-trening-1638.webp" data-powieksz><img src="../../assets/img/chmury-canupo-trening-700.webp" srcset="../../assets/img/chmury-canupo-trening-700.webp 700w, ../../assets/img/chmury-canupo-trening-1638.webp 1638w" sizes="(min-width: 68rem) 62rem, 92vw" width="1638" height="971" alt="Próbki treningowe ławki i podłogi oraz okno CANUPO z granicą między klasami" loading="lazy"><span>Powiększ</span></a>
-  <figcaption>Próbki treningowe i granica między klasami. Na wykresie podłoga jest niebieska, ławka czerwona.</figcaption>
+  <a href="../../assets/img/chmury-canupo-probki-805.webp" data-powieksz><img src="../../assets/img/chmury-canupo-probki-700.webp" srcset="../../assets/img/chmury-canupo-probki-700.webp 700w, ../../assets/img/chmury-canupo-probki-805.webp 805w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="805" height="745" alt="Osobne fragmenty ławki i podłogi wycięte z chmury punktów" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Próbki treningowe ławki i podłogi.</figcaption>
 </figure>
+<figure class="mapa">
+  <a href="../../assets/img/chmury-canupo-wykres-606.webp" data-powieksz><img src="../../assets/img/chmury-canupo-wykres-606.webp" width="606" height="561" alt="Okno CANUPO: skupisko punktów podłogi po lewej i ławki po prawej, między nimi pionowa granica" loading="lazy"><span>Powiększ</span></a>
+  <figcaption>Granica między klasami. Podłoga jest niebieska, ławka czerwona.</figcaption>
+</figure>
+</div>
 </section>
 <section id="wynik">
 <h2>Wynik</h2>
@@ -102,11 +108,14 @@
 <p>Pręty barierki zostały wyraźnie oddzielone od ścian. Pomogła różnica w grubości, gęstości punktów i złożoności kształtu.</p>
 <div class="duo">
 <figure class="mapa">
-  <a href="../../assets/img/chmury-sciana-barierka-przed-1221.webp" data-powieksz><img src="../../assets/img/chmury-sciana-barierka-przed-700.webp" srcset="../../assets/img/chmury-sciana-barierka-przed-700.webp 700w, ../../assets/img/chmury-sciana-barierka-przed-1221.webp 1221w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1221" height="527" alt="Chmura punktów barierki i ścian przed klasyfikacją" loading="lazy"><span>Powiększ</span></a>
+  <a href="../../assets/img/chmury-sciana-barierka-przed-1054.webp" data-powieksz><img src="../../assets/img/chmury-sciana-barierka-przed-700.webp" srcset="../../assets/img/chmury-sciana-barierka-przed-700.webp 700w, ../../assets/img/chmury-sciana-barierka-przed-1054.webp 1054w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1054" height="527" alt="Chmura punktów barierki i ścian przed klasyfikacją" loading="lazy"><span>Powiększ</span></a>
   <figcaption>Przed klasyfikacją.</figcaption>
 </figure>
 <figure class="mapa">
-  <a href="../../assets/img/chmury-sciana-barierka-canupo-1082.webp" data-powieksz><img src="../../assets/img/chmury-sciana-barierka-canupo-700.webp" srcset="../../assets/img/chmury-sciana-barierka-canupo-700.webp 700w, ../../assets/img/chmury-sciana-barierka-canupo-1082.webp 1082w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1082" height="602" alt="Barierka oznaczona na czerwono, ściany na niebiesko" loading="lazy"><span>Powiększ</span></a>
+  <a href="../../assets/img/chmury-sciana-barierka-canupo-1082.webp" data-powieksz><img src="../../assets/img/chmury-sciana-barierka-canupo-700.webp" srcset="../../assets/img/chmury-sciana-barierka-canupo-700.webp 700w, ../../assets/img/chmury-sciana-barierka-canupo-1082.webp 1082w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1082" height="541" alt="Barierka oznaczona na czerwono, ściany na niebiesko" loading="lazy"><span>Powiększ</span></a>
+  <div class="legenda">
+    <ul><li><i style="background:#f00"></i><span>barierka</span></li><li><i style="background:#00f"></i><span>ściana</span></li></ul>
+  </div>
   <figcaption>Po klasyfikacji.</figcaption>
 </figure>
 </div>
@@ -114,11 +123,14 @@
 <p>Ogólny kształt ławek jest rozpoznany, ale na płaskiej podłodze widać czerwone plamy błędnie przypisanych punktów.</p>
 <div class="duo">
 <figure class="mapa">
-  <a href="../../assets/img/chmury-lawka-podloga-przed-1501.webp" data-powieksz><img src="../../assets/img/chmury-lawka-podloga-przed-700.webp" srcset="../../assets/img/chmury-lawka-podloga-przed-700.webp 700w, ../../assets/img/chmury-lawka-podloga-przed-1501.webp 1501w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1501" height="732" alt="Chmura punktów okrągłych ławek i podłogi przed klasyfikacją" loading="lazy"><span>Powiększ</span></a>
+  <a href="../../assets/img/chmury-lawka-podloga-przed-1464.webp" data-powieksz><img src="../../assets/img/chmury-lawka-podloga-przed-700.webp" srcset="../../assets/img/chmury-lawka-podloga-przed-700.webp 700w, ../../assets/img/chmury-lawka-podloga-przed-1464.webp 1464w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1464" height="732" alt="Chmura punktów okrągłych ławek i podłogi przed klasyfikacją" loading="lazy"><span>Powiększ</span></a>
   <figcaption>Przed klasyfikacją.</figcaption>
 </figure>
 <figure class="mapa">
-  <a href="../../assets/img/chmury-lawka-podloga-canupo-1357.webp" data-powieksz><img src="../../assets/img/chmury-lawka-podloga-canupo-700.webp" srcset="../../assets/img/chmury-lawka-podloga-canupo-700.webp 700w, ../../assets/img/chmury-lawka-podloga-canupo-1357.webp 1357w" sizes="(min-width: 68rem) 31rem, (min-width: 48rem) 45vw, 92vw" width="1357" height="766" alt="Ławki na czerwono, podłoga na niebiesko z czerwonymi błędami" loading="lazy"><span>Powiększ</span></a>
+  <a href="../../assets/img/chmury-lawka-podloga-canupo-1356.webp" data-powieksz><img src="../../assets/img/chmury-lawka-podloga-canupo-700.webp" srcset="../../assets/img/chmury-lawka-podloga-canupo-700.webp 700w, ../../assets/img/chmury-lawka-podloga-canupo-1356.webp 1356w" sizes="(min-width: 68rem) 35rem, (min-width: 48rem) 45vw, 92vw" width="1356" height="678" alt="Ławki na czerwono, podłoga na niebiesko z czerwonymi błędami" loading="lazy"><span>Powiększ</span></a>
+  <div class="legenda">
+    <ul><li><i style="background:#f00"></i><span>ławka</span></li><li><i style="background:#00f"></i><span>podłoga</span></li></ul>
+  </div>
   <figcaption>Po klasyfikacji.</figcaption>
 </figure>
 </div>
@@ -143,6 +155,11 @@
 </section>
 </div>
 </div>
+<section class="kontakt" id="kontakt">
+  <div><h2>Podobna praca z chmurą punktów</h2>
+  <p>Proszę opisać, skąd pochodzi skan i jakie obiekty trzeba wyodrębnić.</p></div>
+  <p class="adres"><a href="mailto:adrian.barbasiewicz@icloud.com">adrian.barbasiewicz@icloud.com</a></p>
+</section>
 <nav class="dalej" aria-label="Inne projekty"><a href="../../index.html#projekty">Wszystkie projekty</a><a href="../katy-wroclawskie/index.html">Następny projekt: Kąty Wrocławskie</a></nav>
 </main>
 <footer class="dol">

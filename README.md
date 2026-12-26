@@ -34,7 +34,7 @@ W CloudCompare przygotowałem chmurę **66,5 mln punktów** ze skanów z sześci
 
 - **MiniAPI — dostępność przystanków w gminie Kobierzyce** (projekt zespołowy). Po dodaniu 10 lokalizacji udział budynków mieszkalnych w promieniu 500 m od przystanku wzrósłby z 93,1% do 99,0%. Odległość w linii prostej. [Mapa dostępności](assets/img/kobierzyce-przystanki-2600.webp)
 
-- **PM10 w Polsce** — porównałem interpolację IDW, funkcji radialnych i kriging. Najniższy błąd RMS w walidacji krzyżowej miał kriging (3,55 µg/m³). [Prezentacja PowerPoint](assets/docs/pm10-polska.pptx)
+- **PM10 w Polsce** — porównałem interpolację IDW, funkcji radialnych i kriging. Najniższy błąd RMS w walidacji krzyżowej miał kriging (3,55 µg/m³). [Prezentacja PDF](assets/docs/pm10-polska.pdf)
 - **Mobilny GIS** — przeprowadziłem inwentaryzację terenową i analizę zagrożenia powodziowego we Wrocławiu w ArcGIS Field Maps i ArcGIS Online.
 - **Web GIS** — przygotowałem interaktywną mapę restauracji w ArcGIS Experience Builder. [Otwórz aplikację](https://experience.arcgis.com/experience/9d8fb3701e7f4b209f7e0cce643344d7)
 
